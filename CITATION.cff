@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "SAM-Malnutrition: Screening for Severe Acute Malnutrition in Children"
+authors:
+  - family-names: Hwang
+    given-names: Eunchan
+repository-code: "https://github.com/danielh325/SAM-Malnutrition"
+keywords:
+  - "malnutrition"
+  - "machine learning"
+  - "global health"
