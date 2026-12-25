@@ -1,0 +1,12 @@
+notebook
+kagglehub
+pandas
+numpy
+scikit-learn
+xgboost
+imbalanced-learn
+tensorflow
+opencv-python
+matplotlib
+seaborn
+joblib
