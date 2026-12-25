@@ -1,21 +1,74 @@
-# SAM-Malnutrition — Screening for Severe Acute Malnutrition in Children
+<div align="center">
 
-Exploratory ML project on detecting **severe acute malnutrition (SAM)** in children. I took two approaches: tabular risk prediction and image-based screening.
+# SAM Malnutrition Screening
 
-## 1. Tabular risk model — `malnutrition.ipynb`
-- **Data:** *Malnutrition Risk in Ethiopian Children* (Kaggle). Anthropometric, socioeconomic and health features with a 3-class risk label.
-- **Pipeline:** EDA → label encoding and scaling → class rebalancing with `imblearn` (over- and under-sampling) → stratified 5-fold cross-validation with `GridSearchCV`.
-- **Models compared:** Logistic Regression, KNN, Decision Tree, Random Forest, Gradient Boosting, AdaBoost, XGBoost and SVM. The comparison looks at train and test accuracy, F1, AUC and cross-validation mean and spread.
-- **Finding:** test accuracy topped out around 50% for 3 classes, and the confusion matrices showed models collapsing to the majority class. The features in this dataset carry weak signal. That result is what led to the image-based approach.
-- The final reduced-feature model is saved as `sam_limited_model.joblib`.
+**Two approaches to spotting severe acute malnutrition in children**
 
-## 2. Image-based screening — `SAM.ipynb`
-- A binary classifier on face images (`Normal` vs `abnormal`), split into `dataFinal/{train,validation,test}`.
-- **ResNet-50** pretrained on ImageNet, with a custom head, L2 regularization and class-weighted loss for imbalance. Augmentation is done with `ImageDataGenerator`.
-- Evaluation: classification report, confusion matrix and ROC/AUC.
+<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+<img alt="TensorFlow" src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white">
+<img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white">
+<img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white">
+
+[Reference paper](s41598-025-91825-z.pdf) · [Portfolio](https://danielh325.github.io/eunchan/)
+
+</div>
+
+## Overview
+
+An exploratory project on detecting **severe acute malnutrition (SAM)** in children. It starts with tabular risk prediction, finds the limits of that data, and then tries image-based screening.
+
+## Highlights
+
+- Compared **eight tabular models** with stratified 5-fold cross-validation.
+- Reported a negative result: the tabular features carry weak signal, and test accuracy stopped at about 50% for 3 classes.
+- Built a **ResNet-50** image classifier as the next step.
+
+## How it works
+
+**1. Tabular risk model (`malnutrition.ipynb`)**
+- **Data:** *Malnutrition Risk in Ethiopian Children* (Kaggle), with body measurements, socioeconomic and health features, and a 3-class risk label.
+- **Pipeline:** EDA → label encoding and scaling → class rebalancing with `imblearn` → stratified 5-fold `GridSearchCV`.
+- **Models:** Logistic Regression, KNN, Decision Tree, Random Forest, Gradient Boosting, AdaBoost, XGBoost and SVM.
+- **Finding:** the confusion matrices showed models collapsing to the majority class.
+
+**2. Image-based screening (`SAM.ipynb`)**
+- Binary classifier (`Normal` or `abnormal`) on open-source face images.
+- **ResNet-50** pretrained on ImageNet, with a custom head, L2 regularization, augmentation and a class-weighted loss.
+- Evaluated with a classification report, confusion matrix and ROC/AUC.
 
 ## Tech stack
+
 Python · scikit-learn · XGBoost · imbalanced-learn · TensorFlow/Keras · OpenCV · pandas · seaborn
 
-## Status
-Research prototype. The reference paper is included as `s41598-025-91825-z.pdf` (*Scientific Reports*, 2025).
+## Getting started
+
+```bash
+git clone https://github.com/danielh325/SAM-Malnutrition.git
+cd SAM-Malnutrition
+pip install notebook scikit-learn xgboost imbalanced-learn tensorflow opencv-python pandas seaborn
+jupyter notebook malnutrition.ipynb
+```
+
+## Project structure
+
+```
+malnutrition.ipynb          tabular risk models
+SAM.ipynb                   ResNet-50 image classifier
+sam_limited_model.joblib    saved reduced-feature tabular model
+dataFinal/                  images, split into train, validation and test
+s41598-025-91825-z.pdf      reference paper (Scientific Reports, 2025)
+```
+
+## Limitations
+
+Research prototype. Neither model is accurate or validated enough for real screening.
+
+---
+
+<div align="center">
+
+**Eunchan (Daniel) Hwang** · BME + CS at Duke
+
+[Portfolio](https://danielh325.github.io/eunchan/) · [GitHub](https://github.com/danielh325) · [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) · [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) · [Email](mailto:eunchan.hwang@duke.edu)
+
+</div>
