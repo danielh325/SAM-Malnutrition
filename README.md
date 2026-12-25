@@ -10,6 +10,7 @@ Duke University
 <a href="malnutrition.ipynb"><img alt="Notebook: Tabular models" src="https://img.shields.io/badge/Notebook-Tabular%20models-F37626?style=flat-square&logo=jupyter&logoColor=white"></a>
 <a href="SAM.ipynb"><img alt="Notebook: Image model" src="https://img.shields.io/badge/Notebook-Image%20model-F37626?style=flat-square&logo=jupyter&logoColor=white"></a>
 <a href="https://github.com/danielh325/SAM-Malnutrition/releases/tag/v1.0.0"><img alt="Code: v1.0.0" src="https://img.shields.io/badge/Code-v1.0.0-2E7D32?style=flat-square&logo=github&logoColor=white"></a>
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-6A1B9A?style=flat-square"></a>
 
 </div>
 
@@ -91,7 +92,7 @@ Research prototype. Neither model is accurate or validated enough to screen a re
 
 ## License
 
-No license has been chosen for this code yet, so please ask before reusing it. The images, the dataset and the reference paper belong to their own authors.
+The code is released under the [MIT License](LICENSE). The images, the dataset and the reference paper belong to their own authors.
 
 ## Contact
 
