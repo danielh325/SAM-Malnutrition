@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutriSAM: check a child’s arm for malnutrition</title>
+<meta name="description" content="Slide the arm tape and see what the World Health Organization rule says, and where our model would have missed the child.">
+<meta property="og:title" content="NutriSAM: check a child’s arm for malnutrition"><meta property="og:type" content="website">
+<meta property="og:description" content="Slide the arm tape and see what the WHO rule says, and where our model would have missed the child.">
+<meta property="og:image" content="https://danielh325.github.io/SAM-Malnutrition/assets/preview.png">
+<meta name="theme-color" content="#b3122a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><rect width='30' height='30' rx='6' fill='white'/><path fill='%23b3122a' d='M4 9h8v12H4z'/><path fill='%23f7c600' d='M12 9h6v12h-6z'/><path fill='%23117a3d' d='M18 9h8v12h-8z'/></svg>">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="nutrisam.css">
+</head>
+<body data-zone="severe">
+<main>
+  <section class="check" aria-labelledby="title">
+    <div class="intro"><h1 id="title">Check a child’s arm</h1>
+      <p>A thin arm is one of the fastest signs of severe malnutrition. Slide the tape to your reading.</p></div>
+    <form class="child" onsubmit="return false">
+      <div><label for="age">Age <output id="age-out" for="age"></output></label><input id="age" type="range" min="6" max="59" value="18"></div>
+      <fieldset><legend>Swelling in both feet?</legend><label><input type="radio" name="swelling" value="" checked>No</label><label><input type="radio" name="swelling" value="1">Yes</label></fieldset>
+    </form>
+    <p class="reading"><span id="mm"></span><small>mm</small></p>
+    <div class="verdict" aria-live="polite"><h2 id="verdict"></h2><p id="next"></p></div>
+    <div class="tape" id="tape" role="slider" tabindex="0" aria-label="Arm size in millimetres" aria-valuemin="85" aria-valuemax="160"><div id="strip"></div><i class="slot" aria-hidden="true"></i></div>
+    <div class="steps"><button type="button" id="less" aria-label="1 mm smaller">− 1 mm</button><button type="button" id="more" aria-label="1 mm larger">+ 1 mm</button></div>
+  </section>
+
+  <section class="model" aria-labelledby="model-title">
+    <div><h2 id="model-title">What our model says</h2>
+      <p id="says" class="says" aria-live="polite"></p>
+      <p>We trained it on made-up records of 10,000 children, using age, sex, home area and arm size. It scored 80% accuracy on them. That number hides the striped gap.</p>
+      <ul class="key"><li><i class="both"></i>Both say severe</li><li><i class="miss"></i>Severe, but our model says no</li><li><i class="none"></i>Both say not severe</li></ul></div>
+    <div class="map"><canvas id="map" role="img" aria-label="Map of age against arm size. Between 103 and 114 millimetres, WHO calls a child severe and our model almost always says no."></canvas><p class="hint">Tap the map to try another child.</p></div>
+  </section>
+
+  <section class="real" aria-labelledby="real-title">
+    <div><h2 id="real-title">Without the tape, models were guessing</h2>
+      <p>We also trained eight models on a public table of children in Ethiopia. Always guessing the largest group is right 49.5% of the time. None of them did meaningfully better.</p>
+      <p>The table has no arm sizes, and it does not look trustworthy: it lists a newborn who is 79 cm tall, the height of a 15-month-old.</p></div>
+    <ol id="models" class="bars"></ol>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">Taking the measurement</h2>
+    <ol><li>Use the left arm, bare and hanging loose.</li><li>Find the middle, halfway between the tip of the shoulder and the tip of the elbow.</li><li>Wrap the tape there. It should touch the skin all round without squeezing it.</li></ol>
+    <h2>Before you rely on this</h2>
+    <p>This page is a student project, not a medical device. The colours follow the World Health Organization lines for children aged 6 to 59 months. A normal arm does not rule out malnutrition, because weight for height counts too. A health worker should always check the child.</p>
+    <p class="links"><a href="https://www.who.int/publications/i/item/9789240082830">WHO guideline, 2023</a><a href="https://www.themimu.info/sites/themimu.info/files/nutrition_cluster/UNICEF-WHO_SimplifiedApproaches_BriefingNote_July_2023.pdf">UNICEF and WHO briefing with the lines</a><a href="https://www.unicef.org/supply/mid-upper-arm-circumference-muac-measuring-tapes">UNICEF arm tapes</a><a href="https://github.com/danielh325/SAM-Malnutrition">Code on GitHub</a><a href="https://eunchan.dev">Made by Eunchan Hwang</a></p>
+  </section>
+</main>
+<script type="module" src="nutrisam.js"></script>
+</body>
+</html>
